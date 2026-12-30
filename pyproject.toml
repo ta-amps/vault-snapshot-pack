@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vault-snapshot-pack"
+version = "0.1.0"
+description = "Offline-verified AES-256 ZIP backup packer with live SQLite snapshots, SHA-256 deduplication, and mid-read mutation detection."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+  "pyzipper>=0.3.6",
+]
+
+[project.scripts]
+vault-snapshot-pack = "vault_snapshot_pack.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vault_snapshot_pack*"]
